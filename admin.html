@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rekapitulasi Pemesanan Admin | Jelajah Nusantara</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/admin.js" defer></script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="brand">
+                <div class="brand-logo" aria-hidden="true">JN</div>
+                <div>
+                    <strong>Jelajah Nusantara</strong>
+                    <small>Admin Back-Office &amp; Rekap Transaksi</small>
+                </div>
+            </a>
+
+            <div class="nav-actions">
+                <a href="index.html" class="btn-nav-icon" style="text-decoration:none;">&larr; Ke Halaman Utama</a>
+                <button type="button" id="btnLogoutAdmin" class="btn-cart-nav" hidden>Keluar Admin</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Gate Login Khusus Admin -->
+    <section id="adminLoginGate" class="container admin-gate-wrap">
+        <div class="admin-login-card">
+            <span class="ticket-badge">PORTAL INTERNAL PENGELOLA</span>
+            <h2>Login Dashboard Admin</h2>
+            <p>Masukkan passcode pengelola untuk memverifikasi reservasi &amp; mengunduh rekap laporan.</p>
+            <form id="formLoginAdmin">
+                <div class="form-group">
+                    <label for="inputPasscode">Passcode Admin (Default: <code>admin123</code>)</label>
+                    <input type="password" id="inputPasscode" placeholder="Masukkan passcode..." required>
+                    <small id="errPasscode" class="error-message"></small>
+                </div>
+                <button type="submit" class="btn-cta">Masuk ke Dashboard Admin</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Dashboard Utama Rekap Admin -->
+    <main id="adminDashboard" class="container admin-main" hidden>
+        <div class="section-top">
+            <div>
+                <h2>Rekapitulasi Reservasi &amp; Verifikasi E-Ticket</h2>
+                <p class="status-text">Periksa rincian pesanan masuk sebelum melakukan konfirmasi tiket.</p>
+            </div>
+            <div class="admin-toolbar">
+                <select id="filterStatusAdmin">
+                    <option value="semua">Semua Status</option>
+                    <option value="Menunggu Konfirmasi">Menunggu Konfirmasi</option>
+                    <option value="Terkonfirmasi">Terkonfirmasi</option>
+                </select>
+                <button type="button" id="btnExportCsv" class="btn-export-csv">Export Excel (.CSV)</button>
+            </div>
+        </div>
+
+        <!-- Kartu Ringkasan KPI -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <small>Total Transaksi Booking</small>
+                <strong id="kpiTotalTransaksi">0</strong>
+            </div>
+            <div class="kpi-card">
+                <small>Total Wisatawan (Pax)</small>
+                <strong id="kpiTotalWisatawan">0 Orang</strong>
+            </div>
+            <div class="kpi-card">
+                <small>Pesanan Terkonfirmasi</small>
+                <strong id="kpiPesananTerkonfirmasi">0</strong>
+            </div>
+            <div class="kpi-card kpi-highlight">
+                <small>Total Estimasi Omzet</small>
+                <strong id="kpiTotalOmzet">Rp 0</strong>
+            </div>
+        </div>
+
+        <!-- Tabel Rekapitulasi -->
+        <div class="table-card">
+            <div class="table-responsive">
+                <table class="rekap-table">
+                    <thead>
+                        <tr>
+                            <th>Kode Booking</th>
+                            <th>Waktu Pesan</th>
+                            <th>Pemesan</th>
+                            <th>Tanggal Wisata</th>
+                            <th>Total Biaya</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyRekap"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Detail & Verifikasi Konfirmasi Pesanan (Admin) -->
+    <div id="modalDetailAdmin" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="modal-box detail-admin-modal">
+            <div class="history-header">
+                <h3>Detail &amp; Verifikasi Reservasi</h3>
+                <button type="button" id="btnTutupDetailAdmin" class="modal-close-inline">&times;</button>
+            </div>
+            <div id="kontenDetailAdmin" class="admin-detail-body"></div>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+</body>
+</html>

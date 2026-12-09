@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Jelajah Nusantara - Sistem Reservasi & Perencanaan Wisata Online (OTA)">
+    <title>Jelajah Nusantara | Sistem Reservasi &amp; Perencanaan Wisata</title>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+    <!-- Top Navbar Sistem Travel (Tanpa Tautan Admin Publik) -->
+    <header class="navbar no-print">
+        <div class="container nav-content">
+            <a href="index.html" class="brand">
+                <img src="images/logo.png" alt="Logo Jelajah Nusantara" class="brand-logo">
+            <div>
+                <strong>Jelajah Nusantara</strong>
+                <small>Online Travel &amp; Experience System</small>
+            </div>
+            </a>
+
+            <!-- Navigasi Seksi -->
+            <nav class="nav-links" aria-label="Navigasi Utama">
+                <a href="#beranda" class="nav-link active">Beranda</a>
+                <a href="#promo" class="nav-link">Penawaran</a>
+                <a href="#katalog" class="nav-link">Katalog Atraksi</a>
+            </nav>
+
+            <!-- Tombol Aksi User: Wishlist, Riwayat Pesanan, Rencana Saya -->
+            <div class="nav-actions">
+                <button type="button" id="btnFilterWishlist" class="btn-nav-icon" title="Destinasi Favorit">
+                    <span>Favorit</span>
+                    <span id="badgeWishlist" class="nav-pill-count">0</span>
+                </button>
+                <button type="button" id="btnBukaRiwayat" class="btn-nav-icon" title="Riwayat E-Ticket">
+                    <span>E-Ticket Saya</span>
+                    <span id="badgeRiwayat" class="nav-pill-count">0</span>
+                </button>
+                <button type="button" id="btnBukaDrawer" class="btn-cart-nav" aria-label="Buka Rencana Perjalanan">
+                    <span>Rencana Saya</span>
+                    <span id="badgeNav" class="nav-badge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner + Multi-Field Search Widget -->
+    <section id="beranda" class="hero no-print">
+        <div class="hero-overlay"></div>
+        <div class="container hero-inner">
+            <span class="hero-kicker">Online Travel Agent (OTA) &bull; Jelajah Nusantara</span>
+            <h1>Temukan &amp; Rencanakan Perjalanan Wisatamu di Nusantara</h1>
+            <p>Pilih destinasi favorit, cek tarif hari biasa atau akhir pekan, nikmati promo rombongan, dan terbitkan E-Ticket instan.</p>
+
+            <!-- Multi-Field Search Widget -->
+            <div class="ota-search-widget" role="search">
+                <div class="widget-tabs">
+                    <span class="widget-tab-active">Atraksi &amp; Paket Wisata Nusantara</span>
+                    <span id="infoTarifTanggal" class="rate-indicator">Tarif Reguler (Weekday)</span>
+                </div>
+                <div class="widget-grid">
+                    <div class="widget-field">
+                        <label for="cariDestinasi">Tujuan Destinasi / Kota</label>
+                        <input type="search" id="cariDestinasi" placeholder="Mau liburan ke mana? (misal: Bali, Bromo)">
+                    </div>
+                    <div class="widget-field">
+                        <label for="filterWilayah">Pulau / Wilayah</label>
+                        <select id="filterWilayah">
+                            <option value="semua">Semua Pulau</option>
+                        </select>
+                    </div>
+                    <div class="widget-field">
+                        <label for="tanggalKunjungan">Tanggal Kunjungan</label>
+                        <input type="date" id="tanggalKunjungan">
+                    </div>
+                    <div class="widget-action">
+                        <button type="button" id="btnCariWisata" class="btn-search-ota">
+                            Cari Wisata
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Penawaran Spesial (Kartu Interaktif) & Category Filter -->
+    <section id="promo" class="container promo-section no-print">
+        <div class="promo-banners">
+            <div class="promo-card promo-teal promo-clickable" id="cardPromoRombongan" role="button" tabindex="0" title="Klik untuk info promo rombongan">
+                <div>
+                    <span class="promo-tag">PROMO OTOMATIS ROMBONGAN</span>
+                    <h3>Diskon Otomatis 15%</h3>
+                    <p>Berlaku otomatis tanpa kode untuk pemesanan minimal <strong>4 wisatawan</strong> sekaligus.</p>
+                </div>
+                <span class="promo-pill-badge">Cek Syarat &rarr;</span>
+            </div>
+            <div class="promo-card promo-coral promo-clickable" id="cardRewardMember" role="button" tabindex="0" title="Klik untuk cek status voucher loyalitas member">
+                <div>
+                    <span class="promo-tag">PROGRAM LOYALITAS MEMBER</span>
+                    <h3>Voucher Eksklusif 25%</h3>
+                    <p id="descRewardBanner">Klik di sini untuk klaim/cek <strong>kode voucher rahasia</strong> setelah pemesanan pertama.</p>
+                </div>
+                <span id="badgeBannerReward" class="promo-pill-badge">Cek Reward &rarr;</span>
+            </div>
+        </div>
+
+        <!-- Category Pills -->
+        <div class="filter-bar-wrap">
+            <div id="kategoriPills" class="category-pills" role="group" aria-label="Filter Kategori Wisata"></div>
+            <button type="button" id="btnResetFilter" class="btn-reset-filter" hidden>Reset Semua Filter</button>
+        </div>
+    </section>
+
+    <!-- Katalog Destinasi Full Width -->
+    <main id="katalog" class="container katalog-main no-print" aria-labelledby="judulKatalog">
+        <div class="section-top">
+            <div>
+                <h2 id="judulKatalog">Rekomendasi Destinasi &amp; Atraksi Populer</h2>
+                <p id="statusData" class="status-text" role="status" aria-live="polite">Memuat katalog destinasi...</p>
+            </div>
+            <div class="sort-wrap">
+                <label for="urutkanHarga">Urutkan:</label>
+                <select id="urutkanHarga">
+                    <option value="default">Paling Populer</option>
+                    <option value="termurah">Harga Terendah</option>
+                    <option value="termahal">Harga Tertinggi</option>
+                    <option value="rating">Rating Tertinggi</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="daftarDestinasi" class="destinasi-grid"></div>
+    </main>
+
+    <!-- Slide-Over Drawer: Rencana Perjalanan, Kalkulator Anggaran + Voucher & Form Validasi -->
+    <div id="drawerBackdrop" class="drawer-backdrop no-print" aria-hidden="true">
+        <aside class="slide-drawer" role="dialog" aria-modal="true" aria-labelledby="judulDrawer">
+            <div class="drawer-header">
+                <div>
+                    <h2 id="judulDrawer">Rencana Perjalanan Saya</h2>
+                    <small id="drawerTanggalInfo">Jadwal Kunjungan: -</small>
+                </div>
+                <button type="button" id="btnTutupDrawer" class="drawer-close" aria-label="Tutup panel">&times;</button>
+            </div>
+
+            <div class="drawer-body">
+                <!-- Daftar Destinasi Terpilih -->
+                <div class="drawer-section">
+                    <div class="section-mini-head">
+                        <span>Destinasi Dipilih</span>
+                        <span id="badgeJumlah" class="count-pill">0 Destinasi</span>
+                    </div>
+                    <div id="daftarRencana" class="rencana-list"></div>
+                </div>
+
+                <!-- Kalkulator Estimasi Anggaran -->
+                <div class="calc-card">
+                    <div class="calc-title-row">
+                        <h3>Kalkulator Estimasi Anggaran</h3>
+                        <span id="statusAnggaran" class="tier-pill tier-hemat">Belum Dihitung</span>
+                    </div>
+
+                    <div class="summary-lines">
+                        <div class="s-line">
+                            <span>Total Wisatawan</span>
+                            <strong id="totalPengunjung">0 Orang</strong>
+                        </div>
+                        <div class="s-line">
+                            <span>Jenis Tarif Tanggal</span>
+                            <strong id="labelJenisTarif">Weekday (Normal)</strong>
+                        </div>
+                        <div class="s-line">
+                            <span>Subtotal Tiket Masuk</span>
+                            <strong id="subtotalTiket">Rp 0</strong>
+                        </div>
+                    </div>
+
+                    <div class="calc-inputs">
+                        <div class="input-col">
+                            <label for="jumlahHari">Durasi (Hari)</label>
+                            <input type="number" id="jumlahHari" min="1" max="30" value="1">
+                        </div>
+                        <div class="input-col">
+                            <label for="paketAkomodasi">Paket Akomodasi</label>
+                            <select id="paketAkomodasi">
+                                <option value="0">Mandiri (Rp 0/hr)</option>
+                                <option value="250000">Backpacker (Rp 250rb/hr)</option>
+                                <option value="650000">Comfort (Rp 650rb/hr)</option>
+                                <option value="1500000">Luxury (Rp 1,5jt/hr)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Input Kode Voucher Rahasia -->
+                    <div class="voucher-box">
+                        <label for="inputKodeVoucher">Kode Voucher Eksklusif</label>
+                        <div class="voucher-row">
+                            <input type="text" id="inputKodeVoucher" placeholder="Masukkan kode voucher..." style="text-transform: uppercase;">
+                            <button type="button" id="btnPakaiVoucher" class="btn-apply-voucher">Pakai</button>
+                        </div>
+                        <small id="statusVoucher" class="voucher-msg">Masukkan kode promo member jika Anda memilikinya.</small>
+                    </div>
+
+                    <div class="summary-lines secondary-lines">
+                        <div class="s-line">
+                            <span>Biaya Akomodasi</span>
+                            <strong id="biayaAkomodasi">Rp 0</strong>
+                        </div>
+                        <div class="s-line discount-text">
+                            <span id="labelSumberDiskon">Potongan Promo (<span id="persenAktif">0%</span>)</span>
+                            <strong id="potonganHarga">- Rp 0</strong>
+                        </div>
+                    </div>
+
+                    <div class="grand-total-box">
+                        <span>Total Perkiraan Biaya</span>
+                        <strong id="totalAnggaran">Rp 0</strong>
+                    </div>
+
+                    <button type="button" id="btnResetRencana" class="btn-ghost">Reset Rencana &amp; Anggaran</button>
+                </div>
+
+                <!-- Form Validasi Real-Time E-Ticket -->
+                <div class="form-card">
+                    <h3>Data Pemesan E-Ticket</h3>
+                    <p class="form-hint">Isi data pemesan untuk menerbitkan kode booking &amp; tiket digital.</p>
+
+                    <form id="formItinerary" novalidate>
+                        <div class="form-group">
+                            <label for="namaPemesan">Nama Lengkap</label>
+                            <input type="text" id="namaPemesan" placeholder="Masukkan nama lengkap...">
+                            <small class="error-message" id="errNama"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="emailPemesan">Email Aktif</label>
+                            <input type="email" id="emailPemesan" placeholder="contoh@domain.com">
+                            <small class="error-message" id="errEmail"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="konfirmasiEmail">Konfirmasi Email</label>
+                            <input type="email" id="konfirmasiEmail" placeholder="Ketik ulang alamat email...">
+                            <small class="error-message" id="errKonfirmasiEmail"></small>
+                        </div>
+
+                        <button type="submit" class="btn-cta">Terbitkan E-Ticket</button>
+                    </form>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Modal Detail Destinasi Lengkap -->
+    <div id="modalDetail" class="modal-backdrop no-print" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="modal-box detail-modal">
+            <button type="button" id="btnTutupDetail" class="modal-close" aria-label="Tutup detail">&times;</button>
+            <div id="kontenModalDetail"></div>
+        </div>
+    </div>
+
+    <!-- Modal Info & Klaim Reward Loyalitas Member -->
+    <div id="modalRewardMember" class="modal-backdrop no-print" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="modal-box reward-modal">
+            <div class="history-header">
+                <h3>Program Loyalitas Member</h3>
+                <button type="button" id="btnTutupReward" class="modal-close-inline">&times;</button>
+            </div>
+            <div id="kontenModalReward" class="reward-modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Modal Riwayat E-Ticket Tersimpan -->
+    <div id="modalRiwayat" class="modal-backdrop no-print" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="modal-box history-modal">
+            <div class="history-header">
+                <h3>Riwayat Pemesanan &amp; E-Ticket</h3>
+                <button type="button" id="btnTutupRiwayat" class="modal-close-inline">&times;</button>
+            </div>
+            <div id="daftarRiwayat" class="history-body"></div>
+        </div>
+    </div>
+
+    <!-- Modal Boarding Pass / E-Ticket Kompak (Ala Tiket Pesawat / Kereta) -->
+    <div id="modalKonfirmasi" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="modal-box ticket-modal-wrapper">
+            
+            <!-- Area Tiket Cetak (Ukuran Standar Boarding Pass 190mm x 82mm saat di-print) -->
+            <div id="areaEtiketCetak" class="boarding-pass printable-ticket">
+                
+                <!-- Bagian Kiri: Detail Perjalanan Wisata -->
+                <div class="bp-main">
+                    <div class="bp-header">
+                        <span class="bp-brand">JELAJAH NUSANTARA &bull; E-TICKET</span>
+                        <span id="tiketStatusPill" class="eticket-status-pill">Menunggu Konfirmasi</span>
+                    </div>
+
+                    <div id="ringkasanModalKonfirmasi" class="bp-body"></div>
+                </div>
+
+                <!-- Garis Potong Perforasi -->
+                <div class="bp-tear-line">
+                    <span class="bp-notch-top"></span>
+                    <span class="bp-dashed"></span>
+                    <span class="bp-notch-bottom"></span>
+                </div>
+
+                <!-- Bagian Kanan: Stub & QR/Kode Booking -->
+                <div class="bp-stub">
+                    <div class="bp-stub-header">BOARDING PASS</div>
+                    <div class="bp-qr-wrap">
+                        <img id="tiketQrImg" src="" alt="QR Verifikasi Tiket">
+                    </div>
+                    <div class="bp-code-box">
+                        <small>KODE BOOKING</small>
+                        <strong id="tiketKodeBooking">JN-000000</strong>
+                    </div>
+                    <small id="tiketBarcodeCaption" class="bp-stub-caption">VERIFIED PASS</small>
+                </div>
+
+            </div>
+
+            <!-- Panel Aksi & Reward (Tidak ikut tercetak) -->
+            <div class="ticket-actions-panel no-print">
+                <!-- Kotak Reward Voucher Eksklusif Setelah Transaksi -->
+                <div id="boxRewardVoucher" class="reward-box" hidden></div>
+
+                <div class="modal-btn-stack">
+                    <a id="btnKirimWaAdmin" href="#" target="_blank" rel="noopener noreferrer" class="btn-wa-admin">
+                        Konfirmasi ke WhatsApp Admin
+                    </a>
+                    <div class="modal-btn-row">
+                        <button type="button" id="btnCetakTiket" class="btn-print">Cetak / Simpan PDF</button>
+                        <button type="button" id="btnTutupKonfirmasi" class="btn-cta">Selesai</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Floating Toast Notification -->
+    <div id="toastContainer" class="toast-container no-print" aria-live="polite"></div>
+
+    <footer class="footer no-print">
+        <div class="container">
+            <p>&copy; 2026 Jelajah Nusantara &mdash; Sistem Reservasi &amp; Perencanaan Perjalanan Wisata (OTA).</p>
+        </div>
+    </footer>
+</body>
+</html>
